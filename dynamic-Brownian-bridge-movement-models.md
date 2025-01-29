@@ -19,7 +19,7 @@ In this workflow, one step is fitting **dynamic Brownian bridge movement models*
     - Paper suggests to use equal area CRS
     - Function documentation specifies requirement to use [move::spTransform](https://www.rdocumentation.org/packages/move/versions/4.2.5/topics/spTransform) prior to modeling
     - Default destination CRS of spTransform is an equidistant CRS
-    - [Burst the track](https://cran.r-project.org/web/packages/move/vignettes/move.html#bursting-a-track) - this assigns a categorical variable to each event and this is flexible, for example it could be whether the event occurred at night or day. In our case, this results in each layer of the resulting dBBMM having one UD for each week of data because we assign the week number for that year in our database. So the entire stack is for one individual for one year, and the number of layers is equivalent to the number of weeks within that year that has at least the min number of events for that individual
+    - optionally, we can [Burst the track](https://cran.r-project.org/web/packages/move/vignettes/move.html#bursting-a-track) - this assigns a categorical variable to each event and this is flexible, for example it could be whether the event occurred at night or day. In our case, this results in each layer of the resulting dBBMM having one UD for each week of data because we assign the week number for that year in our database. So the entire stack is for one individual for one year, and the number of layers is equivalent to the number of weeks within that year that has at least the min number of events for that individual
 - Model parameters
   - Window size
   - Margin
