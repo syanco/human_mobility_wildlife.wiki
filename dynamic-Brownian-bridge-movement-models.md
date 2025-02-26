@@ -24,9 +24,8 @@ In this workflow, one step is fitting **dynamic Brownian bridge movement models*
   - Window size
   - Margin
   - Error (variance)
-  - raster
-    - If a raster is provided then
-`brownian.bridge.dyn` calculates the UD based on that. If a numeric value is provided it is interpreted as the resolution of the raster cells (in map units, meters for our case). The default is value of 1, which is what we use.
+  - raster - interpreted as the resolution of the raster cells (in map units, meters for our case). The lower the value, the higher resolution the raster. Increasing 
+  - extent - interpreted as the amount of extent to expand the raster after it is calculated to accommodate for the region of potential area in which the animal could travel around the track
 - Output: spatial object of class `DBBMMBurstStack`
   - Contours of animal movement, one layer = 1 week of data
   - Can be converted into a raster and mapped
@@ -43,8 +42,6 @@ Warning: PROJ: proj_as_proj_string: Unsupported conversion method: Azimuthal Equ
 
 - Be mindful of variance value
   - this is in the units of the CRS
-  - we have these values static for all species and tags, but we could make this custom in the future if there is a good incentive to
 - Make UD output maps
-- Thorough testing for ideal window size and margin value selection
+- Testing for ideal window size and margin value selection
   - potentially make window size and margin custom per species, but would have to justify each which requires specialist knowledge
-- Consider using a different default raster value
